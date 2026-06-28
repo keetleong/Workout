@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>20-Min Morning Calisthenics · 真人示範版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#172033; --ink-soft:#3b4660; --paper:#eaeef4; --card:#ffffff;
+    --coral:#ff5a3c; --teal:#13a08c; --muted:#737e94; --line:#dde3ee; --amber:#f2a93b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:"Noto Sans TC","Inter",system-ui,sans-serif;
+    background:radial-gradient(120% 80% at 50% -10%, #f6e3d4 0%, rgba(246,227,212,0) 55%),var(--paper);
+    color:var(--ink);line-height:1.5;padding:0 0 56px;min-height:100vh;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:0 16px}
+  header{padding:30px 0 18px}
+  .eyebrow{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--coral);font-weight:700;margin-bottom:10px}
+  h1{font-family:"Space Grotesk",sans-serif;font-weight:700;line-height:1.02;letter-spacing:-.02em;
+    font-size:clamp(30px,7.5vw,52px)}
+  h1 .zh{display:block;font-family:"Noto Sans TC",sans-serif;font-weight:700;
+    font-size:clamp(17px,4vw,24px);color:var(--ink-soft);margin-top:6px;letter-spacing:0}
+  .sub{margin-top:14px;color:var(--ink-soft);max-width:62ch;font-size:15px}
+
+  .struct{display:flex;gap:4px;margin:22px 0 6px;height:46px;border-radius:11px;overflow:hidden;
+    box-shadow:0 1px 0 rgba(23,32,51,.06)}
+  .struct div{display:flex;flex-direction:column;justify-content:center;padding:0 12px;color:#fff;font-weight:600}
+  .struct .s-num{font-family:"Space Mono",monospace;font-size:14px;font-weight:700;line-height:1}
+  .struct .s-lab{font-size:10.5px;opacity:.92;font-weight:500;margin-top:2px}
+  .seg-warm{background:var(--amber);flex:2}
+  .seg-main{background:var(--ink);flex:15}
+  .seg-cool{background:var(--teal);flex:3}
+
+  nav{position:sticky;top:0;z-index:20;background:linear-gradient(var(--paper) 70%,rgba(234,238,244,0));
+    padding:12px 0 10px;margin-top:14px}
+  .tabs{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);border-radius:999px;
+    padding:9px 15px;cursor:pointer;white-space:nowrap;font-family:"Space Grotesk",sans-serif;
+    font-weight:600;font-size:13.5px;color:var(--ink-soft);transition:all .16s ease;display:flex;align-items:center;gap:7px}
+  .tab .dot{width:7px;height:7px;border-radius:50%;background:var(--muted)}
+  .tab small{font-family:"Noto Sans TC";font-weight:500;color:var(--muted);font-size:11px}
+  .tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 6px 16px rgba(23,32,51,.18)}
+  .tab[aria-selected="true"] small{color:rgba(255,255,255,.7)}
+  .tab[aria-selected="true"] .dot{background:var(--coral)}
+
+  .day-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 2px 16px}
+  .day-head h2{font-family:"Space Grotesk";font-size:24px;font-weight:700;letter-spacing:-.01em}
+  .day-head .zh{font-size:16px;color:var(--ink-soft);font-weight:500}
+  .day-head .timing{margin-left:auto;font-family:"Space Mono",monospace;font-size:12px;font-weight:700;
+    color:var(--coral);border:1.5px solid var(--coral);border-radius:7px;padding:4px 9px;white-space:nowrap}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(23,32,51,.04);
+    transition:transform .14s ease, box-shadow .14s ease}
+  .card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(23,32,51,.10)}
+
+  /* demo tile (links to real video) */
+  .figbox{position:relative;display:block;text-decoration:none;color:inherit;cursor:pointer;
+    background:linear-gradient(180deg,#202b45,#161f33);border-bottom:1px solid var(--line);overflow:hidden}
+  .figbox .poster{opacity:.16}
+  .figbox .poster svg{display:block;width:100%;height:auto}
+  .figbox .poster line,.figbox .poster path,.figbox .poster circle,.figbox .poster rect{stroke:#fff!important;fill:#fff!important}
+  .figbox .scrim{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px}
+  .play{width:48px;height:48px;border-radius:50%;background:var(--coral);display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 18px rgba(255,90,60,.45);transition:transform .15s ease}
+  .figbox:hover .play{transform:scale(1.08)}
+  .play svg{width:18px;height:18px;margin-left:2px}
+  .watch{font-family:"Space Grotesk";font-size:11.5px;font-weight:600;color:#fff;letter-spacing:.02em;opacity:.92}
+  .badge{position:absolute;top:10px;left:10px;font-family:"Space Mono",monospace;font-weight:700;font-size:10.5px;
+    letter-spacing:.04em;color:#fff;background:rgba(255,255,255,.15);backdrop-filter:blur(4px);padding:3px 8px;border-radius:6px}
+
+  .card .body{padding:13px 15px 16px}
+  .card h3{font-family:"Space Grotesk";font-size:17px;font-weight:600;line-height:1.15}
+  .card .zh{font-size:14px;color:var(--ink-soft);font-weight:500;margin-top:2px}
+  .card .cue{margin-top:9px;font-size:12.5px;color:var(--muted);display:flex;gap:7px;line-height:1.45}
+  .card .cue::before{content:"";flex:0 0 4px;height:4px;border-radius:50%;background:var(--coral);margin-top:7px}
+
+  .note{margin:22px 2px 0;font-size:13px;color:var(--ink-soft);background:#fff7ed;border:1px solid #f6dcb8;
+    border-radius:12px;padding:13px 15px;display:flex;gap:10px;line-height:1.55}
+  .note b{color:var(--ink)}
+  footer{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);font-family:"Space Mono",monospace}
+
+  @media(max-width:520px){
+    .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:11px}
+    .card .body{padding:11px 12px 13px}.card h3{font-size:15px}
+    .struct .s-lab{display:none}.play{width:40px;height:40px}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">20:00 · Real Demos · 真人示範</div>
+    <h1>Morning Calisthenics<span class="zh">晨間徒手訓練 · 真人示範版</span></h1>
+    <p class="sub">Tap any move to watch a real demonstration video. 點任一動作即可觀看真人示範影片。固定流程、無器材、早上不用動腦。</p>
+    <div class="struct" aria-hidden="true">
+      <div class="seg-warm"><span class="s-num">2′</span><span class="s-lab">Warm-up 熱身</span></div>
+      <div class="seg-main"><span class="s-num">15′</span><span class="s-lab">Main Work 主訓練 · 40s on / 20s off</span></div>
+      <div class="seg-cool"><span class="s-num">3′</span><span class="s-lab">Cool-down 收操</span></div>
+    </div>
+  </header>
+  <nav><div class="tabs" id="tabs" role="tablist"></div></nav>
+  <main id="panel"></main>
+  <footer>LKL · Morning drill card — tap a tile for a real video demo.</footer>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <marker id="ah" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#ff5a3c"/></marker>
+</defs></svg>
+
+<script>
+/* faint pose poster behind each play button */
+function fig(cfg){
+  const ink="#fff";
+  let s=`<svg viewBox="0 0 200 160" aria-hidden="true">`;
+  if(cfg.ground!==false){const gy=cfg.ground||142;s+=`<line x1="14" y1="${gy}" x2="186" y2="${gy}" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`;}
+  if(cfg.wall){s+=`<line x1="${cfg.wall}" y1="20" x2="${cfg.wall}" y2="142" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`;}
+  if(cfg.prop)s+=cfg.prop;
+  (cfg.segs||[]).forEach(([x1,y1,x2,y2,w])=>{s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${ink}" stroke-width="${w||9}" stroke-linecap="round" stroke-linejoin="round"/>`;});
+  (cfg.paths||[]).forEach(d=>{s+=`<path d="${d}" fill="none" stroke="${ink}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`;});
+  if(cfg.head)s+=`<circle cx="${cfg.head[0]}" cy="${cfg.head[1]}" r="${cfg.r||11}" fill="${ink}"/>`;
+  s+=`</svg>`;return s;
+}
+
+const X = {
+  armCircles:{en:"Arm Circles",zh:"手臂繞圈",q:"arm circles warm up exercise",cue:"Big slow circles, shoulders loose. 大幅、放鬆肩膀。",
+    f:fig({head:[100,34],segs:[[100,46,100,98],[100,98,84,140],[100,98,116,140],[100,56,68,60],[100,56,132,60]]})},
+  legSwings:{en:"Leg Swings",zh:"擺腿",q:"leg swings dynamic warm up",cue:"Front-to-back, hold something for balance. 前後擺，可扶牆。",
+    f:fig({head:[94,34],segs:[[94,46,98,98],[98,98,98,140],[98,98,130,120],[94,56,80,84],[94,56,110,76]]})},
+  squat:{en:"Squat",zh:"深蹲",q:"bodyweight squat proper form",cue:"Hips back, knees over toes, chest up. 髖向後、膝對腳尖、挺胸。",
+    f:fig({head:[120,40],segs:[[118,52,130,92],[130,92,98,94],[98,94,102,140],[118,58,86,74]]})},
+  jumpingJacks:{en:"Jumping Jacks",zh:"開合跳",q:"jumping jacks exercise form",cue:"Arms overhead, light on the feet. 手過頭、腳步輕。",
+    f:fig({ground:142,head:[100,30],segs:[[100,42,100,92],[100,92,74,138],[100,92,126,138],[100,48,72,26],[100,48,128,26]]})},
+  pushup:{en:"Push-up",zh:"伏地挺身",q:"push up proper form tutorial",cue:"Body one straight line, elbows ~45°. 身體一直線、手肘約45°。",
+    f:fig({ground:128,head:[58,84],segs:[[70,88,150,102],[150,102,192,114],[70,88,68,118],[68,118,84,126]]})},
+  reverseLunge:{en:"Reverse Lunge",zh:"後跨步",q:"reverse lunge exercise form",cue:"Step back, drop down, front shin vertical. 後退下沉、前脛垂直。",
+    f:fig({head:[112,38],segs:[[112,50,120,92],[120,92,108,116],[108,116,108,140],[120,92,156,118],[156,118,176,140],[114,56,100,86]]})},
+  plank:{en:"Forearm Plank",zh:"平板支撐",q:"forearm plank proper form",cue:"Squeeze glutes, no sagging hips. 夾臀、別塌腰。",
+    f:fig({ground:120,head:[54,86],segs:[[66,90,150,102],[150,102,194,114],[66,90,66,116],[66,116,98,116]]})},
+  mountainClimbers:{en:"Mountain Climbers",zh:"登山者",q:"mountain climbers exercise form",cue:"Drive knees fast, shoulders over wrists. 快速收膝、肩在腕上。",
+    f:fig({ground:124,head:[58,82],segs:[[70,86,150,100],[150,100,192,116],[70,86,70,120],[150,100,112,112],[112,112,120,120]]})},
+  gluteBridge:{en:"Glute Bridge",zh:"臀橋",q:"glute bridge exercise form",cue:"Heels down, push hips up. 腳跟踩穩、頂髖向上。",
+    f:fig({ground:130,head:[26,128],segs:[[38,128,110,92],[110,92,150,108],[150,108,168,130],[38,128,20,132]]})},
+  calfRaise:{en:"Calf Raise",zh:"提踵",q:"standing calf raise exercise",cue:"Up onto toes, pause at the top. 踮起腳尖、頂端停一下。",
+    f:fig({head:[100,34],segs:[[100,46,100,96],[100,96,100,132],[100,132,118,140],[100,54,88,86]]})},
+  wallSit:{en:"Wall Sit",zh:"靠牆深蹲",q:"wall sit exercise form",cue:"Thighs parallel, back flat on wall. 大腿平行、背貼牆。",
+    f:fig({wall:152,head:[150,40],segs:[[150,52,150,96],[150,96,108,96],[108,96,108,140],[150,58,116,72]]})},
+  pikePushup:{en:"Pike Push-up",zh:"派克伏地挺身",q:"pike push up form tutorial",cue:"Hips high, lower the crown of your head. 翹臀、頭頂向下。",
+    f:fig({ground:140,head:[60,116],segs:[[42,140,110,64],[110,64,170,140],[48,128,76,120]]})},
+  tricepsDip:{en:"Triceps Dip",zh:"椅上撐體",q:"triceps dips chair exercise",cue:"Elbows back not flared, dip to 90°. 手肘向後、下沉至90°。",
+    f:fig({ground:140,prop:`<rect x="146" y="96" width="36" height="6" rx="2" fill="#fff"/><line x1="150" y1="102" x2="150" y2="140" stroke="#fff" stroke-width="2.5"/><line x1="178" y1="102" x2="178" y2="140" stroke="#fff" stroke-width="2.5"/>`,
+      head:[120,98],segs:[[152,98,152,122],[152,122,134,110],[134,110,108,116],[108,116,84,116],[84,116,76,140]]})},
+  shoulderTap:{en:"Plank Shoulder Tap",zh:"平板拍肩",q:"plank shoulder taps exercise",cue:"Tap opposite shoulder, hips stay still. 拍對側肩、髖不晃。",
+    f:fig({ground:124,head:[58,82],segs:[[70,86,150,100],[150,100,192,116],[70,86,70,120],[70,86,90,96]]})},
+  inclinePushup:{en:"Incline Push-up",zh:"上斜伏地挺身",q:"incline push up exercise easier",cue:"Hands on a bench — easier than floor. 手撐高處，比地面輕鬆。",
+    f:fig({ground:140,prop:`<rect x="46" y="96" width="34" height="6" rx="2" fill="#fff"/><line x1="50" y1="102" x2="50" y2="140" stroke="#fff" stroke-width="2.5"/><line x1="76" y1="102" x2="76" y2="140" stroke="#fff" stroke-width="2.5"/>`,
+      head:[52,90],segs:[[62,96,120,118],[120,118,180,140],[62,96,60,96]]})},
+  deadBug:{en:"Dead Bug",zh:"死蟲式",q:"dead bug core exercise form",cue:"Lower back glued down, opposite arm + leg. 腰貼地、對角伸展。",
+    f:fig({ground:130,head:[40,124],segs:[[50,128,98,128],[60,128,58,92],[90,128,120,98],[90,128,98,108]]})},
+  birdDog:{en:"Bird-Dog",zh:"鳥狗式",q:"bird dog exercise form",cue:"Reach long, keep back flat & still. 伸長、背保持平穩。",
+    f:fig({ground:124,head:[50,90],segs:[[60,92,120,92],[60,92,60,120],[120,92,120,120],[60,92,28,84],[120,92,160,86]]})},
+  sidePlank:{en:"Side Plank",zh:"側平板",q:"side plank exercise form",cue:"Stack hips, lift them off the floor. 髖部疊好、向上撐起。",
+    f:fig({ground:140,head:[60,84],segs:[[50,138,66,96],[66,96,176,128],[66,96,72,64]]})},
+  catCow:{en:"Cat–Cow",zh:"貓牛式",q:"cat cow stretch tutorial",cue:"Round on exhale, arch on inhale. 吐氣拱背、吸氣下沉。",
+    f:fig({ground:124,head:[50,108],segs:[[60,92,60,120],[140,92,140,120],[58,98,52,108]],paths:["M60,92 Q100,76 140,92"]})},
+  tableRow:{en:"Table / Inverted Row",zh:"桌下划船",q:"inverted row under table at home",cue:"Pull chest to the edge, squeeze the back. 胸口向桌緣、夾背。",
+    f:fig({ground:130,prop:`<line x1="60" y1="74" x2="132" y2="74" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="64" y1="74" x2="64" y2="44" stroke="#fff" stroke-width="2.5"/>`,
+      head:[92,98],segs:[[100,96,150,112],[150,112,185,128],[100,74,100,96]]})},
+  superman:{en:"Superman",zh:"超人式",q:"superman back exercise form",cue:"Lift arms + legs, squeeze the back. 同時抬起手腳、夾背。",
+    f:fig({ground:124,head:[44,90],paths:["M52,98 Q100,134 150,98"]})},
+  backpackRow:{en:"Backpack Row",zh:"背包划船",q:"bent over row backpack home workout",cue:"Hinge at hips, drive elbow up. 髖部前傾、手肘向上拉。",
+    f:fig({head:[42,68],segs:[[50,72,120,86],[120,86,124,112],[124,112,124,140],[58,74,56,104]],prop:`<rect x="49" y="106" width="14" height="13" rx="2" fill="#fff"/>`})},
+  reverseSnowAngel:{en:"Reverse Snow Angel",zh:"反向天使",q:"reverse snow angel prone exercise",cue:"Face down, sweep arms with thumbs up. 趴姿、拇指朝上掃動。",
+    f:fig({ground:false,head:[100,30],segs:[[100,42,100,118],[100,52,64,110],[100,52,136,110],[100,118,90,144],[100,118,110,144]]})},
+  hollowHold:{en:"Hollow Body Hold",zh:"空心支撐",q:"hollow body hold exercise form",cue:"Lower back pressed down, shoulders + legs up. 壓低腰、肩腿微抬。",
+    f:fig({ground:128,head:[48,90],paths:["M56,98 Q100,82 150,100"]})},
+  highKnees:{en:"High Knees",zh:"高抬腿",q:"high knees exercise form",cue:"Knee to hip height, fast tempo. 膝抬到髖高、節奏快。",
+    f:fig({head:[100,32],segs:[[100,44,100,92],[100,92,100,140],[100,92,128,86],[128,86,126,108],[100,52,84,40],[100,52,116,72]]})},
+  burpee:{en:"Burpee",zh:"波比跳",q:"burpee proper form tutorial",cue:"Squat → plank → jump up. Step back if needed. 蹲→撐→跳，累了可改踏步。",
+    f:fig({ground:140,head:[64,124],segs:[[100,108,70,134],[100,108,108,120],[108,120,120,140]]})},
+  squatJump:{en:"Squat Jump",zh:"跳蹲",q:"squat jump exercise form",cue:"Explode up, land soft & bend knees. 爆發跳起、屈膝輕落。",
+    f:fig({head:[120,40],segs:[[118,52,130,92],[130,92,98,94],[98,94,102,140],[118,58,86,74]]})},
+  hamstringStretch:{en:"Hamstring Stretch",zh:"腿後側伸展",q:"seated hamstring stretch",cue:"Reach toward the foot, back long. 伸向腳尖、背打直。",
+    f:fig({ground:130,head:[112,90],segs:[[70,118,150,124],[70,118,108,96],[108,96,148,116]]})},
+  hipFlexorStretch:{en:"Hip Flexor Stretch",zh:"髖屈肌伸展",q:"kneeling hip flexor stretch",cue:"Sink hips forward, tall chest. 髖部前沉、上身挺直。",
+    f:fig({ground:140,head:[108,40],segs:[[108,52,110,92],[110,92,110,118],[110,118,110,140],[110,92,150,128],[150,128,176,140],[110,58,124,84]]})},
+  chestStretch:{en:"Chest & Shoulder",zh:"胸肩伸展",q:"chest stretch hands behind back",cue:"Clasp hands behind, open the chest. 雙手後扣、打開胸口。",
+    f:fig({head:[100,34],segs:[[100,46,100,96],[100,96,88,140],[100,96,112,140],[100,54,72,68],[100,54,128,68]]})},
+  childsPose:{en:"Child's Pose",zh:"嬰兒式",q:"child's pose stretch",cue:"Sit hips back, breathe slow. 臀坐向後、慢慢呼吸。",
+    f:fig({ground:132,head:[84,124],segs:[[150,116,176,128],[150,116,92,128],[92,128,52,132]]})},
+};
+
+const DAYS = [
+  {key:"warm",tab:"Warm-up",zh:"熱身",color:"#f2a93b",title:"Daily Warm-up",zhTitle:"每日熱身",timing:"30s each · 30秒/項",
+   moves:["armCircles","legSwings","squat","jumpingJacks"],sub:"Do this every day before the main work. 每天主訓練前都做。"},
+  {key:"mon",tab:"Mon",zh:"週一",color:"#ff5a3c",title:"Full Body",zhTitle:"全身",timing:"40s on / 20s off · ×2",moves:["squat","pushup","reverseLunge","plank","mountainClimbers"]},
+  {key:"tue",tab:"Tue",zh:"週二",color:"#ff5a3c",title:"Lower Body",zhTitle:"下肢",timing:"40s on / 20s off · ×2",moves:["squat","gluteBridge","reverseLunge","calfRaise","wallSit"]},
+  {key:"wed",tab:"Wed",zh:"週三",color:"#ff5a3c",title:"Push (Upper)",zhTitle:"上肢推",timing:"40s on / 20s off · ×2",moves:["pushup","pikePushup","tricepsDip","shoulderTap","inclinePushup"]},
+  {key:"thu",tab:"Thu",zh:"週四",color:"#ff5a3c",title:"Core + Mobility",zhTitle:"核心＋活動度",timing:"40s on / 20s off · slower",moves:["plank","deadBug","birdDog","sidePlank","catCow"]},
+  {key:"fri",tab:"Fri",zh:"週五",color:"#ff5a3c",title:"Pull (Upper)",zhTitle:"上肢拉",timing:"40s on / 20s off · ×2",moves:["tableRow","superman","backpackRow","reverseSnowAngel","hollowHold"],sub:"Use a sturdy table edge or a loaded backpack. 用穩固桌緣或裝重物的背包。"},
+  {key:"sat",tab:"Sat",zh:"週六",color:"#ff5a3c",title:"Conditioning",zhTitle:"心肺",timing:"40s on / 20s off · ×3–4 faster",moves:["jumpingJacks","highKnees","burpee","squatJump","plank"]},
+  {key:"sun",tab:"Sun",zh:"週日",color:"#13a08c",title:"Rest Day",zhTitle:"休息日",timing:"Optional gentle stretch · 可輕度伸展",moves:["childsPose","chestStretch","hamstringStretch"],sub:"Recovery matters as much as training. 恢復和訓練一樣重要。"},
+  {key:"cool",tab:"Cool-down",zh:"收操",color:"#13a08c",title:"Cool-down",zhTitle:"收操",timing:"~30s hold each · 每項約30秒",moves:["hamstringStretch","hipFlexorStretch","chestStretch","childsPose"],sub:"After every session. Hold, don't bounce. 每次訓練後都做，靜態維持。"},
+];
+
+const PLAY=`<svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>`;
+const tabsEl=document.getElementById('tabs'),panel=document.getElementById('panel');
+let active="mon";
+
+DAYS.forEach(d=>{
+  const b=document.createElement('button');
+  b.className='tab';b.setAttribute('role','tab');b.setAttribute('aria-selected',d.key===active);b.dataset.key=d.key;
+  b.innerHTML=`<span class="dot" style="background:${d.color}"></span>${d.tab} <small>${d.zh}</small>`;
+  b.onclick=()=>{active=d.key;draw();};
+  tabsEl.appendChild(b);
+});
+
+function ytURL(q){return "https://www.youtube.com/results?search_query="+encodeURIComponent(q+" exercise demonstration how to");}
+
+function draw(){
+  [...tabsEl.children].forEach(b=>b.setAttribute('aria-selected',b.dataset.key===active));
+  const d=DAYS.find(x=>x.key===active);
+  let html=`<div class="day-head"><h2>${d.title}</h2><span class="zh">${d.zhTitle}</span><span class="timing">${d.timing}</span></div>`;
+  if(d.sub)html+=`<div class="note">⊙<div>${d.sub}</div></div>`;
+  html+=`<div class="grid">`;
+  d.moves.forEach((m,i)=>{
+    const e=X[m];
+    html+=`<div class="card">`
+      +`<a class="figbox" href="${ytURL(e.q)}" target="_blank" rel="noopener" aria-label="Watch ${e.en} demonstration">`
+        +`<div class="poster">${e.f}</div>`
+        +`<span class="badge">${String(i+1).padStart(2,'0')}</span>`
+        +`<div class="scrim"><span class="play">${PLAY}</span><span class="watch">看真人示範 · Watch demo</span></div>`
+      +`</a>`
+      +`<div class="body"><h3>${e.en}</h3><div class="zh">${e.zh}</div><div class="cue">${e.cue}</div></div>`
+    +`</div>`;
+  });
+  html+=`</div>`;
+  if(!["warm","cool","sun"].includes(d.key))
+    html+=`<div class="note">⊙<div><b>Round flow 一輪流程：</b> 40s work → 20s rest, next move. Finish all 5, rest 60s, repeat. 做40秒、休20秒換下一個，五項做完休60秒再來一輪。</div></div>`;
+  panel.innerHTML=html;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+draw();
+</script>
+</body>
+</html>
